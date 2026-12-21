@@ -1,0 +1,10 @@
+{
+  "points": {
+    "newyork": [-73.9857, 40.7484],
+    "boston": [-71.0589, 42.3601]
+  },
+  "drives": {
+    "nyc-boston": ["newyork", "boston"]
+  },
+  "rail": {}
+}

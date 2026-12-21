@@ -1,0 +1,23 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Trip recap</title>
+<style>body{margin:0;background:#000;display:grid;place-items:center;height:100vh}canvas{height:100vh}</style>
+<canvas id="out"></canvas>
+<script>
+const map = document.createElement('script');
+map.type = 'importmap';
+map.textContent = JSON.stringify({ imports: {
+  three: './node_modules/three/build/three.module.js', 'three/addons/': './node_modules/three/examples/jsm/',
+  'trip-data': `./trips/${new URLSearchParams(location.search).get('trip')}.js` } });
+document.currentScript.after(map);
+</script>
+<script type="module" src="./scene.js"></script>
+<script type="module">
+// Live preview when opened by hand. render.mjs drives the frames itself with ?render.
+const { duration } = await window.ready;
+if (!location.search.includes('render')) {
+  const t0 = performance.now();
+  (function loop() { window.renderFrame(((performance.now() - t0) / 1000) % duration); requestAnimationFrame(loop); })();
+}
+</script>

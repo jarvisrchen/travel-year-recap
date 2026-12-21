@@ -1,0 +1,14 @@
+// One recap as data. Legs must chain: each one starts where the previous one ended.
+export const TITLE = 'Example';
+export const SUBTITLE = 'OUR TRIP EAST'; // optional, defaults to OUR YEAR IN TRAVEL
+// Counted by hand from the evidence, so check.mjs catches a leg that is missing or mistyped.
+export const EXPECT = { flights: 2, miles: 5275 };
+
+// by: plane, car or train. Cars and trains need a `road` from assets/geo/drives.json.
+// `secs` is travel time on screen. `photo` is assets/photos/<photo>.jpg and holds the camera at the destination.
+// `crop: [centerX, centerY, zoom]` zooms the photo toward the people. `milesFrom` counts miles from another airport.
+export const LEGS = [
+  { from: 'sanfrancisco', to: 'newyork', by: 'plane', date: 'May 2', secs: 2.4 },
+  { from: 'newyork', to: 'boston', by: 'car', road: 'nyc-boston', date: 'May 5', secs: 1.4 },
+  { from: 'boston', to: 'sanfrancisco', by: 'plane', date: 'May 9', secs: 2.2 },
+];
