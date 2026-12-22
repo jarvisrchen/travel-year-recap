@@ -56,6 +56,8 @@ Work in Google Photos through a browser tool signed in as the user, such as Clau
 - `tr.sheet` leaves videos out and says how many. An album that returns 0 photos may hold only videos.
 - When no album covers a trip, search Google Photos for the place or the date, such as `Portland January 2025` or `September 2 2025`. The helpers work on search results too.
 
+Look through the user's favorites first. Open the Favorites tile on `https://photos.google.com/albums`, scroll to the year, and match the dates to the stops. Then use the day albums for stops with no favorite. Prefer a photo where they are doing something over one where they stand and pose.
+
 Pick in this order:
 
 1. Everyone `NOTES.md` names, in one shot, with clear faces.
