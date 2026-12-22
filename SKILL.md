@@ -22,10 +22,10 @@ Needs macOS or Linux with Google Chrome, Node, ffmpeg, Python 3 with Pillow, cur
 |---|---|---|
 | 1. Route | Every flight and drive, each with its evidence | None |
 | 2. Photos | One pick per stop, seen at full size | The user approves the route, picks and downloads in one message |
-| 3. Video | `out/trip-<name>.mp4` and a phone copy | None |
+| 3. Video | `out/trip-<name>.mp4` and a phone copy | The user approves the photo sheet before the full render |
 | 4. Record | A record of the trip and its sources | None |
 
-**Small change to a finished recap**, such as a photo swap or a missing drive home: edit `trips/<name>.js`, look at the changed seconds with `sheet.sh`, run `build.sh`, and update the record.
+**Small change to a finished recap**, such as a photo swap or a missing drive home: edit `trips/<name>.js`, send the changed seconds from `sheet.sh` for a yes, run `build.sh`, and update the record.
 
 ## 1. Find the route
 
@@ -87,8 +87,9 @@ ffmpeg -v error -i assets/photos/original/2027/paris.jpg -vf "scale='min(1400,iw
 4. For a region the video zooms into, add a box to `assets/geo/patches.json` and run `python3 $S/maps.py`. It downloads the NASA tile it needs, about 60 MB. Without a box the globe is blurry up close. South of the equator is not supported yet.
 5. Run `node $S/check.mjs <name>`.
 6. Check every photo before the full render. `node $S/render.mjs <name> --stills 1` writes `out/timeline.json`, where each stop's photo shows from `t1` to `t2`. Run `$S/sheet.sh <name> <middle of each hold, comma separated>` and open `out/sheet.jpg`. Set `crop: [centerX, centerY, zoom]` until faces are large and nobody is cut off.
-7. Run `$S/build.sh <name>`. A 77 second video takes about a minute and a half. It stops on a bad route, a camera jump, or black or frozen frames.
-8. Open `out/contact-<name>.jpg` and check the places, dates, photos and closing totals against the evidence table.
+7. Send `out/sheet.jpg` in the chat, so the user sees each photo as it will appear, and wait for a yes. Do this again after any photo swap. A description of a photo is not enough.
+8. Run `$S/build.sh <name>`. A 77 second video takes about a minute and a half. It stops on a bad route, a camera jump, or black or frozen frames.
+9. Open `out/contact-<name>.jpg` and check the places, dates, photos and closing totals against the evidence table.
 
 The opening shows `SUBTITLE` above `TITLE`, and the closing card shows OUR plus `TITLE`.
 
