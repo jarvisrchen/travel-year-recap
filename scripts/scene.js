@@ -307,7 +307,7 @@ function pose(now) {
     const k = (now - last.t2) / OUTRO, f = ease(clamp(k / 0.42));
     const from = last.ground(1), turn = smooth(0.1, 1, k);
     const c = TRIP.FINALE ? toVec(TRIP.FINALE[0], TRIP.FINALE[1] + 24 * (1 - turn)) : toVec(30, PLACES[last.to].at[1] + 34 * turn);
-    return { leg: last, f: 1, outro: k, target: from.lerp(c, f).normalize(), d: Math.exp(lerp(Math.log(D_STOP * 0.94), Math.log(D_FAR * 1.1), f)) };
+    return { leg: last, f: 1, outro: k, target: slerp(from, c, f), d: Math.exp(lerp(Math.log(D_STOP * 0.94), Math.log(D_FAR * 1.1), f)) };
   }
   const leg = legs.find((l) => now < l.t2);
   const i = legs.indexOf(leg), startD = i && legs[i - 1].photo ? D_STOP * 0.94 : D_STOP;
