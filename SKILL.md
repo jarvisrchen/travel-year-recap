@@ -100,15 +100,16 @@ The opening shows `SUBTITLE` above `TITLE`, and the closing card shows OUR plus 
 1. Write the record where `NOTES.md` says: the route with evidence per leg, the photo picks with runners-up, what was left out and why, and what is unconfirmed.
 2. Commit the recap folder if it is a git repo. Photos, maps and videos stay out of git.
 3. Reply with the video path, the totals and anything unconfirmed. Send `out/trip-<name>-phone.mp4` if the agent can send files.
-4. Explain the versions when the user wants to share:
+4. Say which file to use:
 
-| File | What it is | Use it for |
-|---|---|---|
-| `trip-<name>.mp4` | 1080x1920, 60 fps, H.264, largest | Google Photos or Drive links, editing |
-| `trip-<name>-phone.mp4` | 1080x1920, 60 fps, HEVC, under 28 MB | Sending from a phone |
-| `trip-<name>-phone-compat.mp4` | 720x1280, 30 fps, H.264 | A device that cannot play HEVC. Made by `COMPAT=1 $S/share.sh <name>` |
+| File in `out/` | Music | Size | Use it for |
+|---|---|---|---|
+| `trip-<name>-music-phone.mp4` | Yes | Under 28 MB | Sending to friends from a phone |
+| `trip-<name>-music.mp4` | Yes | Largest | Google Photos or Drive links, a TV, keeping |
+| `trip-<name>-phone.mp4` | No | Under 28 MB | Posting to Instagram or TikTok with a song from the app |
+| `trip-<name>.mp4` | No | Largest | The master. Editing, or adding a different song |
 
-   `build.sh` makes the first two. `MB=90 $S/share.sh <name>` replaces the phone copy with a sharper one for apps that take larger files.
+   `build.sh` makes the two without music. `share.sh` with a song adds the two with music.
    Messaging apps often recompress a video sent the normal way. Sending it as a file or document, where the app allows it, usually keeps the original.
 5. For full quality, suggest uploading the full file to Google Photos and sending a link. Say that anyone with the link can watch it. Uploading and sharing are the user's to do.
 

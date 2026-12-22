@@ -22,6 +22,25 @@ Then ask your agent to "make my 2025 travel recap". The first run calls `scripts
 
 Everything renders locally. Your photos and trip data stay in your recap folder.
 
+## Which file to use
+
+| File in `out/` | Music | Size | Use it for |
+|---|---|---|---|
+| `trip-<name>-music-phone.mp4` | Yes | Under 28 MB | Sending to friends from a phone |
+| `trip-<name>-music.mp4` | Yes | Largest | Google Photos or Drive links, a TV, keeping |
+| `trip-<name>-phone.mp4` | No | Under 28 MB | Posting to Instagram or TikTok with a song from the app |
+| `trip-<name>.mp4` | No | Largest | The master. Editing, or adding a different song |
+
+All four have the same picture size and smoothness. The phone copies are compressed harder (HEVC), so fine map texture is a little softer.
+Messaging apps often shrink videos again. Sending the phone copy as a file or document, where the app allows it, usually keeps it intact.
+
+```sh
+scripts/build.sh 2025                  # the two files without music
+scripts/share.sh 2025 ~/song.mp3 30    # the two with music, starting 30 seconds into the song
+```
+
+Run both inside your recap folder.
+
 ## Without an agent
 
 ```sh
