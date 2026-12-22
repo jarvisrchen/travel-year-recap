@@ -17,7 +17,7 @@ Then ask your agent to "make my 2025 travel recap". The first run calls `scripts
 ## Needs
 
 - macOS or Linux, with Google Chrome
-- Node, ffmpeg, Python 3 with Pillow, curl and rsync
+- Node, ffmpeg with libx265, Python 3 with Pillow, curl and rsync
 - An agent that can read your calendar and email, and a browser tool signed in to Google Photos, for finding trips and photos
 
 Everything renders locally. Your photos and trip data stay in your recap folder.

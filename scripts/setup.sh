@@ -5,6 +5,7 @@ S=$(cd "$(dirname "$0")" && pwd)
 D=${1:?usage: setup.sh <folder>}
 missing=
 for c in node npm ffmpeg ffprobe python3 curl rsync; do command -v $c >/dev/null || missing="$missing $c"; done
+ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libx265 || missing="$missing ffmpeg-with-libx265"
 python3 -c 'import PIL' 2>/dev/null || missing="$missing Pillow(pip3 install Pillow)"
 [ -d "/Applications/Google Chrome.app" ] || command -v google-chrome >/dev/null || missing="$missing Google-Chrome"
 [ -z "$missing" ] && echo "Tools found" || { echo "Install first:$missing"; exit 1; }

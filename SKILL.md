@@ -99,8 +99,20 @@ The opening shows `SUBTITLE` above `TITLE`, and the closing card shows OUR plus 
 
 1. Write the record where `NOTES.md` says: the route with evidence per leg, the photo picks with runners-up, what was left out and why, and what is unconfirmed.
 2. Commit the recap folder if it is a git repo. Photos, maps and videos stay out of git.
-3. Reply with the video path, the totals and anything unconfirmed. Send the phone copy if the agent can send files.
-4. For sharing, suggest uploading the full file to Google Photos and sending a link. Say that anyone with the link can watch it. Uploading and sharing are the user's to do.
+3. Reply with the video path, the totals and anything unconfirmed. Send `out/trip-<name>-phone.mp4` if the agent can send files.
+4. Explain the versions when the user wants to share:
 
-The video has a silent audio track, so the user adds music.
+| File | What it is | Use it for |
+|---|---|---|
+| `trip-<name>.mp4` | 1080x1920, 60 fps, H.264, largest | Google Photos or Drive links, editing |
+| `trip-<name>-phone.mp4` | 1080x1920, 60 fps, HEVC, under 28 MB | Sending from a phone |
+| `trip-<name>-phone-compat.mp4` | 720x1280, 30 fps, H.264 | A device that cannot play HEVC. Made by `COMPAT=1 $S/share.sh <name>` |
+
+   `build.sh` makes the first two. `MB=90 $S/share.sh <name>` replaces the phone copy with a sharper one for apps that take larger files.
+   Messaging apps often recompress a video sent the normal way. Sending it as a file or document, where the app allows it, usually keeps the original.
+5. For full quality, suggest uploading the full file to Google Photos and sending a link. Say that anyone with the link can watch it. Uploading and sharing are the user's to do.
+
+**Music.** The video has a silent audio track. When the user gives a song file, run `$S/share.sh <name> <song file> [start in seconds]`. It writes `trip-<name>-music.mp4` and its phone copy, fades the song out over the closing card, and keeps the silent versions. No new render is needed.
+Use a file the user supplies, and do not download songs from video sites. For a public post, suggest the silent version with the song added from the app's own music library, because a built-in copyrighted song can be muted or flagged.
+
 Maps are NASA Blue Marble, borders are Natural Earth, and roads come from OpenStreetMap through OSRM.
