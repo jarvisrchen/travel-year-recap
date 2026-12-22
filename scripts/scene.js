@@ -305,7 +305,8 @@ function pose(now) {
   const last = legs.at(-1);
   if (now >= last.t2) {
     const k = (now - last.t2) / OUTRO, f = ease(clamp(k / 0.42));
-    const from = last.ground(1), c = toVec(30, PLACES[last.to].at[1] + 34 * smooth(0.1, 1, k));
+    const from = last.ground(1), turn = smooth(0.1, 1, k);
+    const c = TRIP.FINALE ? toVec(TRIP.FINALE[0], TRIP.FINALE[1] + 24 * (1 - turn)) : toVec(30, PLACES[last.to].at[1] + 34 * turn);
     return { leg: last, f: 1, outro: k, target: from.lerp(c, f).normalize(), d: Math.exp(lerp(Math.log(D_STOP * 0.94), Math.log(D_FAR * 1.1), f)) };
   }
   const leg = legs.find((l) => now < l.t2);
@@ -411,7 +412,7 @@ function drawOverlay(now, p) {
 function statsCard(s) {
   const a = smooth(1.5, 2.1, s);
   if (a <= 0) return;
-  const countries = new Set(LEGS.flatMap((l) => [PLACES[l.from].flag, PLACES[l.to].flag]));
+  const countries = new Set(LEGS.flatMap((l) => [l.from, l.to]).filter((p) => !TRIP.CONNECTIONS?.includes(p)).map((p) => PLACES[p].flag));
   const roadMiles = LEGS.filter((l) => l.by === 'car').reduce((n, l) => n + roads[l.road].miles, 0);
   const count = (n) => Math.round(n * ease(clamp((s - 1.7) / 1.3))).toLocaleString('en-US');
   ctx.save(); ctx.globalAlpha = a; ctx.translate(0, (1 - a) * 50);

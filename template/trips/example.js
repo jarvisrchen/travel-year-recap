@@ -1,6 +1,8 @@
 // One recap as data. Legs must chain: each one starts where the previous one ended.
 export const TITLE = 'Example';
 export const SUBTITLE = 'OUR TRIP EAST'; // optional, defaults to OUR YEAR IN TRAVEL
+// export const CONNECTIONS = ['newyork']; // optional, places where you only changed planes, left out of the country count
+// export const FINALE = [20, -175]; // optional [lat, lon] the closing globe faces, when the default hides most routes
 // Counted by hand from the evidence, so check.mjs catches a leg that is missing or mistyped.
 export const EXPECT = { flights: 2, miles: 5275 };
 
