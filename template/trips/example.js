@@ -6,7 +6,7 @@ export const EXPECT = { flights: 2, miles: 5275 };
 
 // by: plane, car, train or ship. Cars, trains and ships need a `road` from assets/geo/drives.json.
 // `secs` is travel time on screen. `photo` is assets/photos/<photo>.jpg and holds the camera at the destination.
-// `crop: [centerX, centerY, zoom]` zooms the photo toward the people. `milesFrom` counts miles from another airport.
+// `crop: [centerX, centerY, zoom]` zooms the photo toward the people. `milesFrom` and `milesTo` count miles from or to another airport than the marker.
 export const LEGS = [
   { from: 'sanfrancisco', to: 'newyork', by: 'plane', date: 'May 2', secs: 2.4 },
   { from: 'newyork', to: 'boston', by: 'car', road: 'nyc-boston', date: 'May 5', secs: 1.4 },

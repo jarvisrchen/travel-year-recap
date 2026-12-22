@@ -5,4 +5,4 @@ export function angle([la1, lo1], [la2, lo2]) {
   return 2 * Math.asin(Math.sqrt(s));
 }
 export const EARTH_MILES = 3958.8;
-export const flightMiles = (leg, places) => (leg.by === 'plane' ? angle(places[leg.milesFrom ?? leg.from].at, places[leg.to].at) * EARTH_MILES : 0);
+export const flightMiles = (leg, places) => (leg.by === 'plane' ? angle(places[leg.milesFrom ?? leg.from].at, places[leg.milesTo ?? leg.to].at) * EARTH_MILES : 0);

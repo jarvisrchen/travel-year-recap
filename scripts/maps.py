@@ -1,5 +1,5 @@
 """Run inside a recap folder. Builds the globe images in assets/map from NASA's July Blue Marble, downloading what is missing into downloads/.
-The base map is about 2 km per pixel. Each box in assets/geo/patches.json gets a sharp 500 m patch. Northern hemisphere only."""
+The base map is about 2 km per pixel. Each box in assets/geo/patches.json gets a sharp 500 m patch."""
 import json, os, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
@@ -9,14 +9,14 @@ assert os.path.exists('places.js'), 'not a recap folder'
 NASA = 'https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/july/'
 BASE = 'world.topo.bathy.200407.3x21600x10800.jpg'
 PPD = 240  # pixels per degree in the 500 m tiles
-ORIGIN = {'A1': -180, 'B1': -90, 'C1': 0, 'D1': 90}
+ORIGIN = {f'{col}{row}': (west, north) for col, west in zip('ABCD', (-180, -90, 0, 90)) for row, north in ((1, 90), (2, 0))}  # each tile is 90 by 90 degrees
 PATCHES = json.load(open('assets/geo/patches.json'))  # name: west, east, south, north
-for name, (w, e, s, n) in PATCHES.items():
-    assert s >= 0, f'{name} is south of the equator, which needs the A2 to D2 tiles'
 os.makedirs('downloads', exist_ok=True); os.makedirs('assets/map', exist_ok=True)
-def overlaps(tile, w, e):
-    return max(w, ORIGIN[tile]) < min(e, ORIGIN[tile] + 90)
-need = [BASE] + [f'world.topo.bathy.200407.3x21600x21600.{t}.jpg' for t in ORIGIN if any(overlaps(t, w, e) for w, e, s, n in PATCHES.values())]
+def overlap(tile, w, e, s, n):
+    west, north = ORIGIN[tile]
+    box = max(w, west), min(e, west + 90), max(s, north - 90), min(n, north)
+    return box if box[0] < box[1] and box[2] < box[3] else None
+need = [BASE] + [f'world.topo.bathy.200407.3x21600x21600.{t}.jpg' for t in ORIGIN if any(overlap(t, *box) for box in PATCHES.values())]
 def fetch(f):
     if not os.path.exists(f'downloads/{f}'):
         print('downloading', f)
@@ -32,20 +32,21 @@ def crop(tile):
     im = None
     out = []
     for name, (w, e, s, n) in PATCHES.items():
-        if not overlaps(tile, w, e):
+        part = overlap(tile, w, e, s, n)
+        if not part:
             continue
-        lo, hi = max(w, ORIGIN[tile]), min(e, ORIGIN[tile] + 90)
+        (lo, hi, bottom, top), (west, north) = part, ORIGIN[tile]
         im = im or Image.open(f'downloads/world.topo.bathy.200407.3x21600x21600.{tile}.jpg')
-        box = [(lo - ORIGIN[tile]) * PPD, (90 - n) * PPD, (hi - ORIGIN[tile]) * PPD, (90 - s) * PPD]
-        out.append((name, (lo - w) * PPD, im.crop(box)))
+        box = [(lo - west) * PPD, (north - top) * PPD, (hi - west) * PPD, (north - bottom) * PPD]
+        out.append((name, ((lo - w) * PPD, (n - top) * PPD), im.crop(box)))
     return out
 
 with ThreadPoolExecutor(4) as pool:
     pieces = [p for tile in pool.map(crop, ORIGIN) for p in tile]
 for name, (w, e, s, n) in PATCHES.items():
     canvas = Image.new('RGB', ((e - w) * PPD, (n - s) * PPD))
-    for piece, x, im in pieces:
+    for piece, xy, im in pieces:
         if piece == name:
-            canvas.paste(im, (x, 0))
+            canvas.paste(im, xy)
     canvas.save(f'assets/map/patch-{name}.jpg', quality=93)
     print(name, canvas.size)

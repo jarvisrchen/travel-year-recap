@@ -84,7 +84,7 @@ ffmpeg -v error -i assets/photos/original/2027/paris.jpg -vf "scale='min(1400,iw
 2. Add new places to `places.js`, with airport coordinates for flights and the city center for drives.
 3. Add new drives to `assets/geo/drives.json` and run `python3 $S/routes.py`. It routes them on OpenStreetMap through the public OSRM server and keeps routes it already has. Start drives at a city center, never at a street address.
    For a train or a cruise, add a `[lon, lat]` list under `rail` in the same file, about one point per 100 miles. Keep a sea route offshore, and add points through straits and narrows so the line stays on water.
-4. For a region the video zooms into, add a box to `assets/geo/patches.json` and run `python3 $S/maps.py`. It downloads the NASA tile it needs, about 60 MB. Without a box the globe is blurry up close. South of the equator is not supported yet.
+4. For a region the video zooms into, add a box to `assets/geo/patches.json` and run `python3 $S/maps.py`. It downloads the NASA tile it needs, about 60 MB. Without a box the globe is blurry up close.
 5. Run `node $S/check.mjs <name>`.
 6. Check every photo before the full render. `node $S/render.mjs <name> --stills 1` writes `out/timeline.json`, where each stop's photo shows from `t1` to `t2`. Run `$S/sheet.sh <name> <middle of each hold, comma separated>` and open `out/sheet.jpg`. Set `crop: [centerX, centerY, zoom]` until faces are large and nobody is cut off.
 7. Send `out/sheet.jpg` in the chat, so the user sees each photo as it will appear, and wait for a yes. Do this again after any photo swap. A description of a photo is not enough.
