@@ -31,24 +31,30 @@ Needs macOS or Linux with Google Chrome, Node, ffmpeg, Python 3 with Pillow, cur
 
 Use the agent's mail and calendar connectors, or whatever mail and calendar access the user gives.
 
-1. List every calendar, then search each one for the period, including shared family calendars. Search `flight` and `✈️`, then read the whole weeks around each trip.
+1. List every calendar, then search each one for the period, including shared family calendars. Search `flight` and `✈️`, then read the whole weeks around each trip. List one month at a time, because a whole year of events overflows the tool's output.
 2. Search mail for confirmations by airline sender and by words such as `itinerary`, `e-ticket` and `confirmation code`. Repeat with local airlines, trains, hotels and rental cars for trips abroad.
 3. Check each leg against photos taken that day. An airport, plane or boarding pass photo settles it.
-4. Look for drives too. Hotel stays, weddings and photos in another city with no flight mean a road trip. Ask the user about any gap.
+4. Look for drives, trains and cruises too. Hotel stays, weddings and photos in another city with no flight mean a road trip. Ask the user about any gap.
 5. Close the route. Every leg starts where the last one ended, and every trip includes the way home.
 
 - A calendar event is a plan. Search for cancellations and rebookings before counting it.
 - A booking that names other travelers does not show that the user flew. Photos do.
 - Album names often carry exact days.
+- A trip only one person took, such as a work trip, is the user's call. Ask before counting it.
 - Keep a list of what was left out and why, and of what is still unconfirmed. Never fill a missing flight number with a guess.
 
 ## 2. Pick the photos
 
 Work in Google Photos through a browser tool signed in as the user, such as Claude in Chrome. Read only: change no album, caption or photo.
 
-1. Open `https://photos.google.com/albums`. Paste `google-photos.js` from this skill's folder into the page and run `await tr.albums(/2027/)`. It prints album names and keeps the links inside the tab. Never print or save share links, because anyone holding one can open the album.
+1. Open `https://photos.google.com/albums`. Paste `google-photos.js` from this skill's folder into the page and run `await tr.albums(/2027/)`. It prints 20 album names at a time, so run `await tr.albums(/2027/, 20)` for the next page. It keeps the links inside the tab. Never print or save share links, because anyone holding one can open the album.
 2. Run `tr.go('<exact album name>')`, wait 5 seconds, paste the file again, and run `await tr.sheet(/Mar 4/)`. Screenshot the numbered grid.
-3. Open each likely pick with `await tr.open(/Mar 4, 2027, 8:36:12/)` and look at it full size. A thumbnail hides closed eyes and cut-off faces. Press `i` to see who is in it.
+3. Open each likely pick with `await tr.open(/Mar 4, 2027, 8:36:12 PM/)` and look at it full size. A thumbnail hides closed eyes and cut-off faces, and it can hide a person at the edge. Press `i` to see who is in it.
+
+- Paste the file again after every page load. The page blocks `eval`, so the helpers cannot be stored in the tab.
+- Run one helper per call. Each one scrolls the whole album, and two in one call can pass the browser tool's 45 second limit.
+- `tr.sheet` leaves videos out and says how many. An album that returns 0 photos may hold only videos.
+- When no album covers a trip, search Google Photos for the place or the date, such as `Portland January 2025` or `September 2 2025`. The helpers work on search results too.
 
 Pick in this order:
 
@@ -57,12 +63,13 @@ Pick in this order:
 3. Portrait, or a landscape shot that survives a crop.
 
 - Every stop where they stayed gets a photo. If the day has only scenery, use a day before or after at the same stop and show its real date in `photoDate`.
+- The people rule follows the date. A family that grew during the year needs fewer faces before the birth.
 - Connections and pass-through cities need no photo.
 - Go easy on Google Photos search, which throttles. Album pages keep working.
 
 **Gate.** Send the user one message: the route as a table, the pick for each stop with a runner-up where it was close, anything unconfirmed, and a request to download the picks. Wait for a yes.
 
-After the yes, open each photo, press `Shift+D`, and wait about 5 seconds. Files land in the browser's download folder. Move only those files, then shrink them:
+After the yes, open each photo, press `Shift+D`, and wait about 5 seconds. Files land in the browser's download folder. An iPhone Live Photo arrives as a zip holding a `.jpg` and a `.mov`. Unzip the `.jpg` into an empty folder and delete the zip. Move only those files, then shrink them:
 
 ```sh
 mkdir -p assets/photos/original/2027 assets/photos/2027
@@ -73,8 +80,10 @@ ffmpeg -v error -i assets/photos/original/2027/paris.jpg -vf "scale='min(1400,iw
 ## 3. Build the video
 
 1. Write `trips/<name>.js`, copying the shape of `trips/example.js`. Use `photo: '2027/paris'` for the photo above. Count `EXPECT` from the evidence table by hand, so `check.mjs` can catch a missing leg.
+   A leg goes `by` plane, car, train or ship. Planes fly arcs and count toward flights and miles. Cars follow OSRM roads and count as road miles. Trains and ships follow a line traced by hand and count toward neither.
 2. Add new places to `places.js`, with airport coordinates for flights and the city center for drives.
 3. Add new drives to `assets/geo/drives.json` and run `python3 $S/routes.py`. It routes them on OpenStreetMap through the public OSRM server and keeps routes it already has. Start drives at a city center, never at a street address.
+   For a train or a cruise, add a `[lon, lat]` list under `rail` in the same file, about one point per 100 miles. Keep a sea route offshore, and add points through straits and narrows so the line stays on water.
 4. For a region the video zooms into, add a box to `assets/geo/patches.json` and run `python3 $S/maps.py`. It downloads the NASA tile it needs, about 60 MB. Without a box the globe is blurry up close. South of the equator is not supported yet.
 5. Run `node $S/check.mjs <name>`.
 6. Check every photo before the full render. `node $S/render.mjs <name> --stills 1` writes `out/timeline.json`, where each stop's photo shows from `t1` to `t2`. Run `$S/sheet.sh <name> <middle of each hold, comma separated>` and open `out/sheet.jpg`. Set `crop: [centerX, centerY, zoom]` until faces are large and nobody is cut off.

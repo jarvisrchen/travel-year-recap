@@ -4,7 +4,7 @@ export const SUBTITLE = 'OUR TRIP EAST'; // optional, defaults to OUR YEAR IN TR
 // Counted by hand from the evidence, so check.mjs catches a leg that is missing or mistyped.
 export const EXPECT = { flights: 2, miles: 5275 };
 
-// by: plane, car or train. Cars and trains need a `road` from assets/geo/drives.json.
+// by: plane, car, train or ship. Cars, trains and ships need a `road` from assets/geo/drives.json.
 // `secs` is travel time on screen. `photo` is assets/photos/<photo>.jpg and holds the camera at the destination.
 // `crop: [centerX, centerY, zoom]` zooms the photo toward the people. `milesFrom` counts miles from another airport.
 export const LEGS = [

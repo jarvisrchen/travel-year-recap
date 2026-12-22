@@ -10,7 +10,8 @@ Write down what is true for you, so each new recap starts from it.
 
 ## Who travels
 
-- People who should be in each photo:
+- People who should be in each photo, with dates if the family changed, such as a birth:
+- Whether solo trips, such as work travel, count:
 
 ## Where to look
 

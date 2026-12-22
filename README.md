@@ -1,6 +1,6 @@
 # travel-year-recap
 
-An agent skill that turns a year of travel into a vertical globe video: planes on arcs, drives on real roads, a photo at each stop, and a closing card with miles, flights and countries.
+An agent skill that turns a year of travel into a vertical globe video: planes on arcs, drives on real roads, trains and cruise ships on traced lines, a photo at each stop, and a closing card with miles, flights and countries.
 The agent finds the trips in your calendar, email and Google Photos, asks you to approve the route and photo picks, then renders the video on your computer.
 
 ## Install

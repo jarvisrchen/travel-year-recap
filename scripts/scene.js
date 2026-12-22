@@ -162,8 +162,21 @@ function train() {
   g.add(part(new THREE.SphereGeometry(0.085, 20, 14).scale(1, 0.86, 1.6), white, 0, 0.12, 0.5));
   return g;
 }
-const VEHICLES = { plane: plane(), car: car(), train: train() };
-const VEHICLE_SIZE = { plane: 0.082, car: 0.062, train: 0.1 }; // fraction of camera distance
+function ship() {
+  const g = new THREE.Group(), white = paint('#ffffff'), blue = paint(BLUE), dark = paint('#1c2b40');
+  const hull = [[0, 0.5], [0.12, 0.28], [0.14, -0.4], [0.11, -0.48], [-0.11, -0.48], [-0.14, -0.4], [-0.12, 0.28]];
+  g.add(part(flat(hull, 0.12), white, 0, 0.12, 0));
+  g.add(part(flat(hull.map(([x, z]) => [x * 1.04, z * 0.99]), 0.03), blue, 0, 0.05, 0));
+  for (const [y, w, l, z] of [[0.165, 0.21, 0.62, -0.06], [0.235, 0.18, 0.48, -0.09], [0.295, 0.14, 0.3, -0.1]]) {
+    g.add(part(new THREE.BoxGeometry(w, 0.06, l), white, 0, y, z));
+    g.add(part(new THREE.BoxGeometry(w + 0.004, 0.016, l * 0.94), dark, 0, y + 0.006, z));
+  }
+  g.add(part(new THREE.CylinderGeometry(0.04, 0.046, 0.12, 20), blue, 0, 0.37, -0.25));
+  g.add(part(new THREE.CylinderGeometry(0.041, 0.041, 0.025, 20), dark, 0, 0.435, -0.25));
+  return g;
+}
+const VEHICLES = { plane: plane(), car: car(), train: train(), ship: ship() };
+const VEHICLE_SIZE = { plane: 0.082, car: 0.062, train: 0.1, ship: 0.11 }; // fraction of camera distance
 const shadow = (() => {
   const c = document.createElement('canvas'); c.width = c.height = 128;
   const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 4, 64, 64, 62);
