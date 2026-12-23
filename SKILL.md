@@ -27,9 +27,13 @@ Needs macOS or Linux with Google Chrome, Node, ffmpeg, Python 3 with Pillow, cur
 
 **Small change to a finished recap**, such as a photo swap or a missing drive home: edit `trips/<name>.js`, send the changed seconds from `sheet.sh` for a yes, run `build.sh`, and update the record.
 
+**Missing a connector or a browser tool?** Carry on without it. Each stage below has a manual route, and the user can mix them. Ask once, in one message, for whatever is missing: the list of trips, a folder of photos, or both. Do not make the user install anything to continue.
+
 ## 1. Find the route
 
 Use the agent's mail and calendar connectors, or whatever mail and calendar access the user gives.
+
+**Without them**, ask for a list with a date, from, to and flight, drive, train or ship on each line. Booking PDFs, screenshots and calendar exports work too. The user's list is the evidence, so skip steps 1 to 3 below. Still close the route, and ask about any gap, a missing way home, or a connection.
 
 1. List every calendar, then search each one for the period, including shared family calendars. Search `flight` and `✈️`, then read the whole weeks around each trip. List one month at a time, because a whole year of events overflows the tool's output.
 2. Search mail for confirmations by airline sender and by words such as `itinerary`, `e-ticket` and `confirmation code`. Repeat with local airlines, trains, hotels and rental cars for trips abroad.
@@ -45,7 +49,17 @@ Use the agent's mail and calendar connectors, or whatever mail and calendar acce
 
 ## 2. Pick the photos
 
-Work in Google Photos through a browser tool signed in as the user, such as Claude in Chrome. Read only: change no album, caption or photo.
+**Without a browser tool or Google Photos**, ask for a folder of photos from any app or phone.
+
+1. If files are named after stops, such as `tokyo.jpg`, use those picks. Otherwise read each photo's date from its EXIF data and match it to the stops. Ask about photos with no date, because messaging apps strip it.
+2. Convert iPhone `.heic` files first. On a Mac, run `sips -s format jpeg in.heic --out out.jpg`. On Linux, ask for JPEGs.
+3. Look at each likely pick at full size, and choose by the order below.
+4. Copy the picks and leave the user's folder as it was. The `ffmpeg` command after the gate shrinks them.
+5. A stop with no photo is fine. Leave `photo` out of its leg. If the user wants no photos, skip this stage.
+
+The gate still applies, without the download request.
+
+**With Google Photos**, work through a browser tool signed in as the user, such as Claude in Chrome. Read only: change no album, caption or photo.
 
 1. Open `https://photos.google.com/albums`. Paste `google-photos.js` from this skill's folder into the page and run `await tr.albums(/2027/)`. It prints 20 album names at a time, so run `await tr.albums(/2027/, 20)` for the next page. It keeps the links inside the tab. Never print or save share links, because anyone holding one can open the album.
 2. Run `tr.go('<exact album name>')`, wait 5 seconds, paste the file again, and run `await tr.sheet(/Mar 4/)`. Screenshot the numbered grid.
