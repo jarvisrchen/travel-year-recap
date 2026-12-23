@@ -6,7 +6,20 @@ You approve the route and photo picks, then it renders the video on your compute
 
 ![The sample trip: San Francisco to New York, a drive to Boston, and home](docs/example.gif)
 
-## Install
+## Quick start
+
+Paste this into Claude Code:
+
+```text
+Install the skill from https://github.com/jarvisrchen/travel-year-recap into ~/.claude/skills/travel-year-recap.
+Then read its SKILL.md and make my 2025 travel recap.
+Find my trips in my calendar, email and Google Photos if you can reach them. If you can't, ask me for a list of trips and a folder of photos.
+Show me the route and photos before you render the video.
+```
+
+Change the year to the one you want. Claude tells you if a tool is missing, and asks before it uses your photos.
+
+## Install by hand
 
 Clone it into your agent's skills folder:
 
