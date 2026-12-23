@@ -223,7 +223,7 @@ function buildTimeline() {
     const p = path(leg), hold = leg.photo ? HOLD : TOUCH;
     const reach = Math.max(D_STOP * 1.12, p.theta * 1.75); // far enough that both ends fit the narrow frame
     const m = flightMiles(leg);
-    legs.push({ ...leg, ...p, trail: trail(p, 10 + i), t0: t, t1: t + leg.secs, t2: t + leg.secs + hold, reach, miles0: miles, miles: m, flight0: flights });
+    legs.push({ photoDate: leg.date, ...leg, ...p, trail: trail(p, 10 + i), t0: t, t1: t + leg.secs, t2: t + leg.secs + hold, reach, miles0: miles, miles: m, flight0: flights });
     miles += m; flights += leg.by === 'plane' ? 1 : 0;
     t += leg.secs + hold;
   });

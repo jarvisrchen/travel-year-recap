@@ -114,3 +114,4 @@ Run `$S/build.sh <name>` after any change.
 ## Credits
 
 Maps are NASA Blue Marble, borders are Natural Earth, and roads come from OpenStreetMap through the OSRM demo server.
+The sample photos are CC0 from Wikimedia Commons: [Manhattan](https://commons.wikimedia.org/wiki/File:Panorama_of_Brooklyn_bridge_and_Manhattan.jpg) by Luca Bravo, [Boston](https://commons.wikimedia.org/wiki/File:Skyline_from_South_End_-_Boston,_MA_-_DSC06902.jpg) by Daderot, and the [Golden Gate Bridge](https://commons.wikimedia.org/wiki/File:Long_Exposure_of_Golden_Gate_Bridge.jpg) by Ian Simmonds.
