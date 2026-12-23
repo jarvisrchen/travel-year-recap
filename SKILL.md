@@ -16,7 +16,9 @@ cd <recap folder>
 **Find the recap folder first.** Look for a `NOTES.md` beside a `places.js` in a folder the user names, or in their memory or agent notes. Read `NOTES.md` before anything else: it holds their home, who should be in the photos, where to look and where the record goes, and it overrides the defaults below.
 If there is none, ask where to put one and run `$S/setup.sh <folder>`. It checks the tools, copies a starter folder, downloads map images and borders, and needs no account. Then fill in `NOTES.md` with the user.
 
-Needs macOS or Linux with Google Chrome, Node, ffmpeg, Python 3 with Pillow, curl and rsync. `setup.sh` names anything missing.
+Needs macOS or Linux with Google Chrome, Node, ffmpeg, Python 3 with Pillow, curl and rsync. `setup.sh` names anything missing. Offer to install what is missing, and wait for a yes.
+
+**Lead the user through it.** They may never have used a terminal. Ask for one thing at a time in plain words, show an example reply such as "Yes" or "Swap Tokyo for one with all of us", and run every command and file edit yourself. End each stage with what is done and what you need next.
 
 | Stage | Result | Gate |
 |---|---|---|
