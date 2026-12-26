@@ -420,7 +420,7 @@ function statsCard(s) {
   const y = 1310, h = 400;
   ctx.shadowColor = 'rgba(0,8,30,.5)'; ctx.shadowBlur = 44; ctx.shadowOffsetY = 16;
   ctx.fillStyle = 'rgba(255,255,255,.96)'; ctx.beginPath(); ctx.roundRect(70, y, W - 140, h, 44); ctx.fill(); ctx.shadowColor = 'transparent';
-  const cells = [[count(totals.miles), 'MILES FLOWN'], [count(totals.flights), 'FLIGHTS'], [count(Math.floor(roadMiles / 100) * 100) + '+', 'ROAD MILES'], [count(countries.size), 'COUNTRIES']];
+  const cells = [[count(totals.miles), 'MILES FLOWN'], [count(totals.flights), totals.flights === 1 ? 'FLIGHT' : 'FLIGHTS'], [count(Math.floor(roadMiles / 100) * 100) + '+', 'ROAD MILES'], [count(countries.size), countries.size === 1 ? 'COUNTRY' : 'COUNTRIES']];
   cells.forEach(([n, l], k) => {
     const x = 70 + (W - 140) * (k % 2 ? 0.73 : 0.27), cy = y + 76 + Math.floor(k / 2) * 142;
     text(n, x, cy, 78, 800, '#12233d'); text(l, x, cy + 54, 25, 700, '#6a7c95', 'center', '3px');
