@@ -76,7 +76,8 @@ try {
     await Promise.all(pages.map(async ({ page }) => {
       while (next < total) {
         const i = next++;
-        await shoot(page, i, i / FPS);
+        // Many apps use the first frame as the thumbnail, so that one frame is the closing card.
+        await shoot(page, i, i ? i / FPS : duration - 1);
         if (++done % 600 === 0) console.log(`${done}/${total} frames, ${((Date.now() - started) / 1000).toFixed(0)} s`);
       }
     }));

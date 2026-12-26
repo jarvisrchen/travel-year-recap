@@ -125,6 +125,7 @@ The opening shows `SUBTITLE` above `TITLE`, and the closing card shows OUR plus 
 | `trip-<name>-phone.mp4` | No | Under 28 MB | Posting to Instagram or TikTok with a song from the app |
 | `trip-<name>.mp4` | No | Largest | The master. Editing, or adding a different song |
 
+   Each file uses the closing card as its thumbnail. `cover-<name>.jpg` is the same picture, for apps that ask for a cover when posting.
    `build.sh` makes the two without music. `share.sh` with a song adds the two with music.
    Messaging apps often recompress a video sent the normal way. Sending it as a file or document, where the app allows it, usually keeps the original.
 5. For full quality, suggest uploading the full file to Google Photos and sending a link. Say that anyone with the link can watch it. Uploading and sharing are the user's to do.

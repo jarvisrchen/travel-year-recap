@@ -14,6 +14,8 @@ ffmpeg -nostdin -v error -y -i "$V" -vf "fps=52/$D,scale=180:-1,tile=13x4" -fram
 scan=$(ffmpeg -nostdin -hide_banner -i "$V" -vf "scale=270:-1,blackdetect=d=0.05,freezedetect=n=0.0002:d=0.3" -an -f null - 2>&1) || { echo "$scan"; exit 1; }
 wait $phone
 wait $contact
+"$S/cover.sh" "$V"
+ffmpeg -nostdin -v error -y -i "$V" -map 0:v:0 -frames:v 1 -q:v 2 "out/cover-$1.jpg"
 ls -l "$V" "out/trip-$1-phone.mp4"
 bad=$(echo "$scan" | awk '/black_start|freeze_start/')
 [ -z "$bad" ] || { echo "BLACK OR FROZEN FRAMES"; echo "$bad"; exit 1; }
